@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro Interazioni</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Registro Interazioni</h1>
+    <p class="subtitle">Chat, incontri e attività varie tra i tuoi contatti</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Contatti</h2>
+      <form id="contact-form" class="inline-form" autocomplete="off">
+        <input type="text" id="contact-name" placeholder="Nome (facoltativo)" />
+        <input type="tel" id="contact-phone" placeholder="Numero di cellulare" required
+               pattern="[0-9 +]{6,}" title="Almeno 6 cifre" />
+        <button type="submit">Aggiungi contatto</button>
+      </form>
+      <ul id="contact-list" class="contact-list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Nuova interazione</h2>
+      <form id="interaction-form" class="stacked-form" autocomplete="off">
+        <div class="row">
+          <label>Da
+            <select id="from-contact" required></select>
+          </label>
+          <label>A
+            <select id="to-contact" required></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Tipo
+            <select id="interaction-type">
+              <option value="chat">Chat</option>
+              <option value="chiamata">Chiamata</option>
+              <option value="incontro">Incontro</option>
+              <option value="altro">Attività varia</option>
+            </select>
+          </label>
+          <label>Data e ora
+            <input type="datetime-local" id="interaction-date" required />
+          </label>
+        </div>
+        <label>Note
+          <textarea id="interaction-notes" rows="3" placeholder="Descrizione dell'interazione..."></textarea>
+        </label>
+        <button type="submit">Registra interazione</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Interazioni registrate</h2>
+        <div class="filters">
+          <label>Filtra per contatto
+            <select id="filter-contact">
+              <option value="">Tutti</option>
+            </select>
+          </label>
+          <button id="export-btn" type="button" class="ghost">Esporta JSON</button>
+          <button id="clear-btn" type="button" class="ghost danger">Cancella tutto</button>
+        </div>
+      </div>
+      <p id="empty-state" class="empty">Nessuna interazione registrata.</p>
+      <ul id="interaction-list" class="interaction-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
